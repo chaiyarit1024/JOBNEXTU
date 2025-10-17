@@ -1,0 +1,9 @@
+<!-- res/drawable/card_background.xml -->
+<!-- พื้นหลังหลักสำหรับ Card ต่างๆ ในแอป -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/card_background_blue" />
+    <corners android:radius="25dp" />
+    <stroke
+        android:width="1.5dp"
+        android:color="@color/card_stroke_blue" />
+</shape>

@@ -1,0 +1,30 @@
+<!-- bottom_nav_menu.xml -->
+<!-- [ฉบับสมบูรณ์ที่สุด] ไฟล์กำหนดเมนู 5 รายการสำหรับ Bottom Navigation Bar -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. เมนูหน้าแรก (Home) -->
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home_outline"
+        android:title="@string/bottom_nav_home" />
+
+    <!-- 2. เมนูโพสต์งาน (Post Job) -->
+    <item
+        android:id="@+id/nav_post_job"
+        android:icon="@drawable/ic_add_circle_outline"
+        android:title="@string/bottom_nav_post_job" />
+
+
+    <!-- 4. เมนูงานของฉัน (My Jobs) -->
+    <item
+        android:id="@+id/nav_my_jobs"
+        android:icon="@drawable/ic_work_outline"
+        android:title="@string/bottom_nav_my_jobs" />
+
+    <!-- 5. เมนูโปรไฟล์ (Profile) -->
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_person_outline"
+        android:title="@string/bottom_nav_profile" />
+
+</menu>

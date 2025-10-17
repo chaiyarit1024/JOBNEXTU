@@ -1,0 +1,7 @@
+<!-- res/drawable/tag_background.xml -->
+<!-- พื้นหลังสำหรับ "Tags" บอกประเภทงานในหน้า Job Detail -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- ใช้สีพื้นหลังที่โปร่งแสงเล็กน้อยของสีรอง (#33 คือ 20% Opacity) -->
+    <solid android:color="#334299E1" />
+    <corners android:radius="100dp" />
+</shape>

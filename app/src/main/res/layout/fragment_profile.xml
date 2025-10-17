@@ -1,0 +1,159 @@
+<!-- fragment_profile.xml -->
+<!-- [ฉบับสมบูรณ์] แก้ปัญหาปุ่มถูกบังโดยใช้ ScrollView และ ConstraintLayout -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".Fragment.ProfileFragment"
+    tools:background="@drawable/main_background">
+
+    <!-- 1. ปุ่มออกจากระบบ (ถูกยึดไว้ด้านล่างสุดของหน้าจอ) -->
+    <Button
+        android:id="@+id/logoutButton"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="100dp"
+        android:text="@string/profile_logout_button"
+        android:textColor="@color/text_secondary_gray"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- 2. ปุ่มแก้ไขโปรไฟล์ (ถูกยึดไว้ "เหนือ" ปุ่มออกจากระบบ) -->
+    <Button
+        android:id="@+id/editProfileButton"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_marginBottom="8dp"
+        android:text="Edit Profile"
+        android:textColor="@color/secondary_vibrant_blue"
+        app:layout_constraintBottom_toTopOf="@id/logoutButton"
+        app:layout_constraintEnd_toEndOf="@id/logoutButton"
+        app:layout_constraintStart_toStartOf="@id/logoutButton"
+        app:strokeColor="@color/secondary_vibrant_blue" />
+
+    <!-- 3. ScrollView สำหรับเนื้อหาทั้งหมดที่สามารถเลื่อนได้ -->
+    <!--
+        ขอบเขตของ ScrollView คือจากบนสุดของจอ ลงมาจนถึง "เหนือ" ปุ่มแก้ไขโปรไฟล์
+    -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="16dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/editProfileButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- 3.1 ส่วนหัวโปรไฟล์แบบโค้งมน -->
+            <View
+                android:id="@+id/profileHeaderBackground"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:background="@drawable/profile_header_background"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- 3.2 รูปโปรไฟล์ -->
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/profileImageView"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_person_outline"
+                app:civ_border_color="@color/secondary_vibrant_blue"
+                app:civ_border_width="3dp"
+                app:layout_constraintBottom_toBottomOf="@id/profileHeaderBackground"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/profileHeaderBackground" />
+
+            <!-- 3.3 ชื่อผู้ใช้ -->
+            <TextView
+                android:id="@+id/profileNameTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="@color/text_primary_white"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/profileImageView"
+                tools:text="@string/placeholder_user_name" />
+
+            <!-- 3.4 Container สำหรับการ์ดข้อมูล (อยู่ใน ScrollView) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/profileNameTextView">
+
+                <!-- การ์ดข้อมูลมหาวิทยาลัย -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/card_background"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_school_outline"
+                        app:tint="@color/secondary_vibrant_blue" />
+
+                    <TextView
+                        android:id="@+id/universityTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:textColor="@color/text_primary_white"
+                        android:textSize="16sp"
+                        tools:text="@string/placeholder_university" />
+                </LinearLayout>
+
+                <!-- การ์ดข้อมูลอีเมล -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/card_background"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_email_outline"
+                        app:tint="@color/secondary_vibrant_blue" />
+
+                    <TextView
+                        android:id="@+id/emailTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:textColor="@color/text_primary_white"
+                        android:textSize="16sp"
+                        tools:text="@string/placeholder_email" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

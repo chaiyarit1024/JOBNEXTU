@@ -1,0 +1,153 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".Fragment.PostJobFragment"
+    tools:background="@drawable/main_background">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="120dp">
+
+        <!-- 1. ส่วนหัวของหน้า -->
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="48dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/post_job_title"
+            android:textColor="@color/text_primary_white"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 2. การ์ดสำหรับฟอร์มกรอกข้อมูล -->
+        <LinearLayout
+            android:id="@+id/formCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/card_background"
+            android:orientation="vertical"
+            android:padding="24dp"
+            app:layout_constraintEnd_toEndOf="@id/titleTextView"
+            app:layout_constraintStart_toStartOf="@id/titleTextView"
+            app:layout_constraintTop_toBottomOf="@id/titleTextView">
+
+            <!-- ช่องกรอกตำแหน่งงาน -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/VibrantTextInputLayoutStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/post_job_position_hint">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/postJobTitleEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:textColor="@color/text_primary_white" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ช่องกรอกรายละเอียดงาน -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/VibrantTextInputLayoutStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/post_job_description_hint">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/postJobDescriptionEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:lines="4"
+                    android:textColor="@color/text_primary_white" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ช่องกรอกค่าตอบแทน -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/VibrantTextInputLayoutStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/post_job_wage_hint">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/postJobWageEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:textColor="@color/text_primary_white" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- 3. ส่วนของแผนที่ -->
+        <TextView
+            android:id="@+id/locationTitleTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/post_job_location_title"
+            android:textColor="@color/text_secondary_gray"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="@id/formCard"
+            app:layout_constraintTop_toBottomOf="@id/formCard" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mapContainer"
+            android:layout_width="0dp"
+            android:layout_height="250dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintEnd_toEndOf="@id/formCard"
+            app:layout_constraintStart_toStartOf="@id/formCard"
+            app:layout_constraintTop_toBottomOf="@id/locationTitleTextView">
+
+            <!-- MapView (Best practice for fragments) -->
+            <com.google.android.gms.maps.MapView
+                android:id="@+id/mapView"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- ปุ่มสำหรับกลับมายังตำแหน่งปัจจุบัน -->
+            <ImageButton
+                android:id="@+id/currentLocationButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/card_background"
+                android:src="@drawable/ic_my_location"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:tint="@color/secondary_vibrant_blue" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 4. ปุ่มโพสต์งาน -->
+        <Button
+            android:id="@+id/postJobButton"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/button_gradient_background"
+            android:text="@string/post_job_button_text"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@id/mapContainer"
+            app:layout_constraintStart_toStartOf="@id/mapContainer"
+            app:layout_constraintTop_toBottomOf="@id/mapContainer" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,12 @@
+<resources>
+    <color name="background_navy_blue">#1A202C</color>
+    <color name="primary_gradient_start_orange">#ED8936</color>
+    <color name="primary_gradient_end_pink">#ED64A6</color>
+    <color name="secondary_vibrant_blue">#4299E1</color>
+    <color name="card_background_blue">#2D3748</color>
+    <color name="card_stroke_blue">#4A5568</color>
+    <color name="text_primary_white">#FFFFFF</color>
+    <color name="text_secondary_gray">#A0AEC0</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

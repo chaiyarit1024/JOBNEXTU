@@ -1,0 +1,10 @@
+<!-- list_item_category.xml -->
+<!-- [ฉบับสมบูรณ์ที่สุด] แม่แบบสำหรับปุ่มหมวดหมู่งานในหน้า Home -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/categoryNameTextView"
+    style="@style/JobTagStyle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="12dp"
+    tools:text="Tutor" />

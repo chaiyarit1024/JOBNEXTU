@@ -1,0 +1,77 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:background="@drawable/card_background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+<TextView
+android:id="@+id/applicantNameTextView"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:textColor="@color/text_primary_white"
+android:textSize="18sp"
+android:textStyle="bold"
+tools:text="Applicant Name" />
+
+<TextView
+android:id="@+id/applicantPhoneTextView"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginTop="4dp"
+android:textColor="@color/text_secondary_gray"
+tools:text="Phone: 081-234-5678" />
+
+<TextView
+android:id="@+id/applicantMessageTextView"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginTop="8dp"
+android:textColor="@color/text_primary_white"
+tools:text="Message from applicant..." />
+
+    <!-- แถบปุ่มสำหรับเจ้าของงาน -->
+<LinearLayout
+android:id="@+id/actionButtonsLayout"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="16dp"
+android:orientation="horizontal">
+
+<Button
+    android:id="@+id/rejectButton"
+    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:text="Reject"
+    android:textColor="@color/primary_gradient_end_pink"
+    app:strokeColor="@color/primary_gradient_end_pink" />
+
+<Button
+    android:id="@+id/acceptButton"
+    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_weight="1"
+    android:backgroundTint="@color/secondary_vibrant_blue"
+    android:text="Accept" />
+</LinearLayout>
+
+    <!-- ข้อความแสดงสถานะ -->
+<TextView
+android:id="@+id/statusTextView"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginTop="16dp"
+android:textStyle="bold"
+android:visibility="gone"
+tools:text="ACCEPTED"
+tools:textColor="@color/secondary_vibrant_blue"
+tools:visibility="visible" />
+
+    </LinearLayout>

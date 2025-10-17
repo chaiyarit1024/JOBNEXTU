@@ -1,0 +1,112 @@
+<!-- fragment_home.xml -->
+<!-- [ฉบับสมบูรณ์ที่สุด] หน้าแรกของแอปพลิเคชัน -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".Fragment.HomeFragment"
+    tools:background="@drawable/main_background">
+
+    <!-- 1. ส่วนหัวของหน้า -->
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="48dp"
+        android:layout_marginEnd="24dp"
+        android:text="Discover Jobs"
+        android:textColor="@color/text_primary_white"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 2. ช่องค้นหา -->
+    <EditText
+        android:id="@+id/searchEditText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/card_background"
+        android:drawableStart="@drawable/ic_search_outline"
+        android:drawablePadding="12dp"
+        android:drawableTint="@color/text_secondary_gray"
+        android:hint="ค้นหางานที่ใช่สำหรับคุณ..."
+        android:padding="16dp"
+        android:textColor="@color/text_primary_white"
+        android:textColorHint="@color/text_secondary_gray"
+        app:layout_constraintEnd_toEndOf="@id/titleTextView"
+        app:layout_constraintStart_toStartOf="@id/titleTextView"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+    <!-- 3. ส่วนหัวของหมวดหมู่งาน -->
+    <TextView
+        android:id="@+id/categoryTitleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Categories"
+        android:textColor="@color/text_secondary_gray"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@id/titleTextView"
+        app:layout_constraintTop_toBottomOf="@id/searchEditText" />
+
+    <!-- 4. รายการหมวดหมู่งาน (แนวนอน) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/categoriesRecyclerView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/categoryTitleTextView"
+        tools:itemCount="5"
+        tools:listitem="@layout/list_item_category" />
+
+    <!-- 5. รายการงานหลัก (แนวตั้ง) -->
+    <!--
+        - paddingBottom ถูกตั้งค่าให้สูงกว่า BottomNavigationView เพื่อให้รายการสุดท้าย
+          สามารถเลื่อนขึ้นมาได้จนสุดโดยไม่ถูกบดบัง
+    -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/jobsRecyclerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:clipToPadding="false"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="120dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/categoriesRecyclerView"
+        tools:itemCount="10"
+        tools:listitem="@layout/list_item_job" />
+
+    <!-- 6. [ส่วนที่เพิ่มใหม่] ข้อความที่จะแสดงเมื่อไม่มีงาน -->
+    <TextView
+        android:id="@+id/emptyStateTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No jobs found yet."
+        android:textColor="@color/text_secondary_gray"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Color Selector สำหรับไอคอนใน Bottom Navigation Bar
+    จะเปลี่ยนสีของไอคอนโดยอัตโนมัติตามสถานะ (ถูกเลือก/ไม่ถูกเลือก)
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- สีของไอคอนเมื่อ "ถูกเลือก" (state_checked="true") -->
+    <item android:color="@color/white" android:state_checked="true" />
+
+    <!-- สีของไอคอนในสถานะปกติ (default) -->
+    <item android:color="@color/text_secondary_gray" />
+
+</selector>

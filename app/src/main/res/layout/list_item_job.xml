@@ -1,0 +1,90 @@
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:background="@drawable/card_background"
+    android:padding="20dp">
+
+    <!-- 1. ตำแหน่งงาน -->
+    <TextView
+        android:id="@+id/jobTitleTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/text_primary_white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/wageTextView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Teaching Assistant for Computer Science" />
+
+    <!-- 2. ชื่อผู้ว่าจ้าง/บริษัท -->
+    <TextView
+        android:id="@+id/companyNameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/text_secondary_gray"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/jobTitleTextView"
+        tools:text="Faculty of Engineering" />
+
+    <!-- 3. ป้ายแสดงค่าตอบแทน -->
+    <TextView
+        android:id="@+id/wageTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button_gradient_background"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="฿150 / hr" />
+
+    <!--
+        ===========================================================
+              VVV   นี่คือส่วนที่เพิ่มเข้ามาใหม่   VVV
+        ===========================================================
+    -->
+    <!-- 4. TextView สำหรับแสดงสถานะการสมัครงาน -->
+    <!--
+        - เริ่มต้นจะถูกซ่อนไว้ (visibility="gone")
+        - โค้ดใน AppliedJobAdapter จะเป็นตัวควบคุมการแสดงผลและสี
+    -->
+    <TextView
+        android:id="@+id/jobStatusTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/tag_background"
+        android:paddingStart="10dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="4dp"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/companyNameTextView"
+        tools:text="ACCEPTED"
+        tools:textColor="@color/white"
+        tools:visibility="visible" />
+    <!--
+        ===========================================================
+              ^^^   นี่คือส่วนที่เพิ่มเข้ามาใหม่   ^^^
+        ===========================================================
+    -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

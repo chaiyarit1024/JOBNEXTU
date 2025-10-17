@@ -1,0 +1,112 @@
+<!-- res/values/strings.xml -->
+<!-- [ฉบับภาษาไทยสมบูรณ์] ไฟล์เก็บข้อความทั้งหมดของแอปพลิเคชัน JOBNEXTU -->
+<resources>
+    <!-- ============== 1. ทั่วไป & ชื่อแอป ============== -->
+    <string name="app_name">JOBNEXTU</string>
+
+
+    <!-- ============== 2. หน้า Login ============== -->
+    <string name="login_username_hint">ชื่อผู้ใช้</string>
+    <string name="login_password_label">รหัสผ่าน</string>
+    <string name="login_button_text">เข้าสู่ระบบ</string>
+
+
+    <!-- ============== 3. แถบนำทางด้านล่าง ============== -->
+    <string name="bottom_nav_home">หน้าแรก</string>
+    <string name="bottom_nav_post_job">โพสต์งาน</string>
+    <string name="bottom_nav_my_jobs">งานของฉัน</string>
+    <string name="bottom_nav_profile">โปรไฟล์</string>
+
+
+    <!-- ============== 4. หน้า Home ============== -->
+    <string name="home_title">ค้นหางานใกล้ตัวคุณ</string>
+    <string name="home_search_hint">ค้นหางาน, ตำแหน่ง, บริษัท...</string>
+    <string name="home_categories_title">หมวดหมู่</string>
+    <string name="home_welcome_message">สวัสดีตอนเช้า, %s!</string>
+    <string name="home_subtitle">ค้นหาโอกาสครั้งใหม่ของคุณ</string>
+
+
+    <!-- ============== 5. หน้า Post Job ============== -->
+    <string name="post_job_title">สร้างประกาศงานใหม่</string>
+    <string name="post_job_position_hint">ตำแหน่งงาน</string>
+    <string name="post_job_description_hint">รายละเอียดงาน</string>
+    <string name="post_job_wage_hint">ค่าตอบแทน (บาท/ชั่วโมง)</string>
+    <string name="post_job_location_title">ตำแหน่งงานบนแผนที่</string>
+    <string name="post_job_button_text">โพสต์งาน</string>
+
+
+    <!-- ============== 6. หน้า My Jobs ============== -->
+    <string name="my_jobs_title">งานของฉัน</string>
+    <string name="my_jobs_tab_posted">งานที่โพสต์</string>
+    <string name="my_jobs_tab_applied">งานที่สมัคร</string>
+    <string name="my_jobs_empty_posted">คุณยังไม่เคยโพสต์งาน</string>
+    <string name="my_jobs_empty_applied">คุณยังไม่เคยสมัครงาน</string>
+
+
+    <!-- ============== 7. หน้า Profile ============== -->
+    <string name="profile_logout_button">ออกจากระบบ</string>
+    <string name="profile_edit_button">แก้ไขโปรไฟล์</string>
+    <string name="profile_skills_title">ทักษะ</string>
+    <string name="profile_level">เลเวล</string>
+    <string name="profile_xp">ค่าประสบการณ์</string>
+    <string name="profile_reputation">ชื่อเสียง</string>
+
+
+    <!-- ============== 8. หน้า Job Detail ============== -->
+    <string name="job_detail_description_title">รายละเอียดงาน</string>
+    <string name="job_detail_location_title">ตำแหน่งงาน</string>
+    <string name="job_detail_apply_button">สมัครงานนี้</string>
+    <string name="job_detail_view_applicants_button">ดูรายชื่อผู้สมัคร</string>
+    <string name="job_detail_button_applied">สมัครแล้ว</string>
+    <string name="job_detail_tag_part_time">พาร์ทไทม์</string>
+    <string name="job_detail_tag_internship">ฝึกงาน</string>
+    <string name="job_detail_tag_freelance">ฟรีแลนซ์</string>
+
+
+    <!-- ============== 9. หน้ากรอกใบสมัคร ============== -->
+    <string name="apply_job_title">กรอกใบสมัคร</string>
+    <string name="apply_job_applying_for">สมัครงานตำแหน่ง: %s</string>
+    <string name="apply_job_name_hint">ชื่อ-นามสกุล</string>
+    <string name="apply_job_phone_hint">เบอร์โทรศัพท์ติดต่อ</string>
+    <string name="apply_job_message_hint">ข้อความแนะนำตัว (ไม่บังคับ)</string>
+    <string name="apply_job_submit_button">ส่งข้อมูลเพื่อตรวจสอบ</string>
+
+
+    <!-- ============== 10. หน้าตรวจสอบใบสมัคร ============== -->
+    <string name="review_app_title">ตรวจสอบใบสมัคร</string>
+    <string name="review_app_confirm_button">ยืนยันและส่งใบสมัคร</string>
+
+
+    <!-- ============== 11. หน้าดูรายชื่อผู้สมัคร ============== -->
+    <string name="applicants_title">รายชื่อผู้สมัคร</string>
+    <string name="applicants_accept_button">ยอมรับ</string>
+    <string name="applicants_reject_button">ปฏิเสธ</string>
+    <string name="applicants_status_accepted">ยอมรับแล้ว</string>
+    <string name="applicants_status_rejected">ปฏิเสธแล้ว</string>
+    <string name="applicants_empty">ยังไม่มีผู้สมัคร</string>
+
+
+    <!-- ============== 12. ข้อความแจ้งเตือน (Toasts & Notifications) ============== -->
+    <string name="toast_login_success">เข้าสู่ระบบสำเร็จ!</string>
+    <string name="toast_login_failed">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</string>
+    <string name="toast_user_not_found">ไม่พบชื่อผู้ใช้นี้ในระบบ</string>
+    <string name="toast_fill_credentials">กรุณากรอกชื่อผู้ใช้และรหัสผ่าน</string>
+    <string name="toast_post_success">โพสต์งานสำเร็จ!</string>
+    <string name="toast_fill_form_completely">กรุณากรอกข้อมูลให้ครบถ้วน</string>
+    <string name="toast_pin_location">กรุณาปักหมุดตำแหน่งงานบนแผนที่</string>
+    <string name="toast_application_sent">ส่งใบสมัครสำเร็จ!</string>
+    <string name="toast_profile_saved">บันทึกโปรไฟล์สำเร็จ!</string>
+
+
+    <!-- ============== 13. Placeholders for UI Preview (tools:text) ============== -->
+    <string name="placeholder_job_title">ผู้ช่วยสอนวิชา Data Science</string>
+    <string name="placeholder_company_name">คณะวิศวกรรมศาสตร์</string>
+    <string name="placeholder_wage">฿150 / ชม.</string>
+    <string name="placeholder_user_name">สมศักดิ์ ใจดี</string>
+    <string name="placeholder_university">มหาวิทยาลัยเกษตรศาสตร์</string>
+    <string name="placeholder_email">somsak.j@ku.th</string>
+    <string name="placeholder_job_description">รายละเอียดงานทั้งหมด ที่อธิบายถึงหน้าที่ความรับผิดชอบ คุณสมบัติของผู้สมัคร และข้อมูลอื่นๆ ที่เกี่ยวข้องกับตำแหน่งงานนี้...</string>
+    <string name="placeholder_category_name">ติวเตอร์</string>
+    <string name="placeholder_username">student</string>
+
+</resources>

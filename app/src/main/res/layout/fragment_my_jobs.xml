@@ -1,0 +1,81 @@
+<!-- fragment_my_jobs.xml -->
+<!-- [ฉบับสมบูรณ์ที่สุด] หน้า "งานของฉัน" พร้อม TabLayout และ ViewPager2 -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".Fragment.MyJobsFragment"
+    tools:background="@drawable/main_background">
+
+    <!-- 1. ส่วนหัวของหน้า -->
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="48dp"
+        android:layout_marginEnd="24dp"
+        android:text="My Jobs"
+        android:textColor="@color/text_primary_white"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 2. TabLayout สำหรับสลับระหว่าง "งานที่โพสต์" และ "งานที่สมัคร" -->
+    <!--
+        - background="@android:color/transparent" เพื่อให้โปร่งแสง
+        - tabIndicatorColor ใช้สีรองที่สดใส
+        - tabSelectedTextColor และ tabTextColor กำหนดสีของข้อความ
+    -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tab_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintEnd_toEndOf="@id/titleTextView"
+        app:layout_constraintStart_toStartOf="@id/titleTextView"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView"
+        app:tabIndicatorColor="@color/secondary_vibrant_blue"
+        app:tabIndicatorHeight="3dp"
+        app:tabMode="fixed"
+        app:tabGravity="fill"
+        app:tabSelectedTextColor="@color/text_primary_white"
+        app:tabTextColor="@color/text_secondary_gray">
+
+        <!-- Tab Items (จะถูกจัดการในโค้ด Java/Kotlin แต่ใส่ไว้เพื่อ Preview) -->
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Posted Jobs" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Applied Jobs" />
+
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- 3. ViewPager2 สำหรับแสดงเนื้อหาของแต่ละ Tab -->
+    <!--
+        - เนื้อหา (Fragment ที่มี RecyclerView) จะถูกใส่เข้ามาใน ViewPager2 นี้
+        - paddingBottom ถูกตั้งค่าให้สูงกว่า BottomNavigationView เพื่อให้เนื้อหาสุดท้ายไม่ถูกบดบัง
+    -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/view_pager"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tab_layout"
+        tools:itemCount="2" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

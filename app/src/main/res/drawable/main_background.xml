@@ -1,0 +1,5 @@
+<!-- res/drawable/main_background.xml -->
+<!-- พื้นหลังหลักสี Navy Blue ของแอป -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/background_navy_blue" />
+</shape>

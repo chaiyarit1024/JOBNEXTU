@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- สถานะเมื่อไอเท็ม "ถูกเลือก" (checked) -->
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/secondary_vibrant_blue" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <!-- สถานะปกติ (ไม่มีพื้นหลัง) -->
+    <item android:drawable="@android:color/transparent" />
+</selector>
